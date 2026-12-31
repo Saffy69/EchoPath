@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EchoPath • Stereo navigation lab</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 17v6M12 10v20M20 3v34M28 14v12M36 18v4" stroke="currentColor" fill="none" stroke-width="4.6" stroke-linecap="round"/><circle cx="28" cy="6" r="3" fill="#e88b27"/></svg>EchoPath</h1>
+  <button id="help"><span>?</span> Listening guide</button>
+</header>
+<main>
+  <div class="tabs" role="group" aria-label="Choose room">
+    <button><span>01</span>Open water</button><button><span>02</span>Breakwater</button><button><span>03</span>Switchback</button>
+  </div>
+  <div class="console">
+    <section class="chart" aria-label="Virtual room">
+      <div class="bar"><span class="tag" id="room">ROOM 01</span><button id="hide">Hide map</button></div>
+      <canvas width="1200" height="1120" id="map" aria-label="Overhead map of the virtual room"></canvas>
+      <div class="legend"><span><i></i>You</span><span><i></i>Beacon</span><span><i></i>Barrier</span></div>
+    </section>
+    <section class="controls" aria-label="Movement and sound">
+      <div class="bar"><b id="steps">0 steps</b><button id="reset">↺ &nbsp;Reset</button></div>
+      <div aria-live="polite" aria-atomic="true">
+        <h2 id="bearing"></h2>
+        <div id="meters"></div>
+        <p id="hint"></p>
+      </div>
+      <div class="sound">
+        <button id="audio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17V11a9 9 0 0 1 18 0v6M3 13h4v8H5a2 2 0 0 1-2-2ZM21 13h-4v8h2a2 2 0 0 0 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Start audio</span></button>
+        <button id="ping">Ping <kbd>P</kbd></button>
+      </div>
+      <div id="pad">
+        <button id="left"><kbd>←</kbd> Left 15°</button><button id="up"><kbd>↑</kbd> Forward</button>
+        <button id="right"><kbd>→</kbd> Right 15°</button><button id="down"><kbd>↓</kbd> Back</button>
+      </div>
+      <button id="next" hidden>Next room →</button>
+      <small>Each step moves 0.5 m. Use the buttons or arrow keys.</small>
+    </section>
+  </div>
+</main>
+<footer><strong>Headphones recommended</strong><span>Virtual practice only. Stay seated. Real obstacles are not detected.</span></footer>
+<dialog aria-labelledby="guide">
+  <h2 id="guide">Listening guide</h2>
+  <p>Put on stereo headphones at a low volume. Start audio, then turn the virtual arrow until the ping sounds centered.</p>
+  <dl>
+    <dt>Single ping</dt><dd>The beacon is in front of you. Turn toward the louder ear. The ping speeds up as you get closer.</dd>
+    <dt>Two lower pings</dt><dd>It’s behind you. Keep turning until you hear a single ping.</dd>
+    <dt>Dry clicks</dt><dd>Less than 1.5 m clear ahead. Turn to find a gap. The beacon can sound through walls.</dd>
+    <dt>Rising sweep</dt><dd>You reached the beacon within 0.6 m.</dd>
+  </dl>
+  <p>Try hiding the map for a listening challenge. Use H to toggle the map, M for sound, P to ping and R to reset.</p>
+  <form method="dialog"><button>Got it</button></form>
+</dialog>
+</body></html>
